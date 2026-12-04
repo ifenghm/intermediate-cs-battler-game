@@ -1,5 +1,7 @@
 # Intermediate CS Battler Game
 
+NOTE: if you see build package errors: run Java: Clean Java Language Server Workspace
+
 Pocket monster turn-based combat game! 
 
 > The assignments from earlier in the year (Character, Enemy, Battle loop) are in [archived/README.md](archived/README.md).
@@ -430,6 +432,7 @@ classDiagram
         +getMove(number: int) Move
         +increaseStat(stat: StatType, amount: int) void
         +applyStatus(effect: StatusEffect) boolean
+        +takeDamage(amount: int) void
     }
 
     class Type {
@@ -490,7 +493,7 @@ classDiagram
     Character "1" --> "1" Type
     Character "1" *-- "0..1" StatusEffect : own copy
     Character "1" o-- "0..1" HeldItem
-    Character "1" *-- "1" Sprite
+    Character "1" *-- "1" Sprite : takeDamage()
     Type --> ElementTypes
     Move --> Type
     Move --> AttackCategories
