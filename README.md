@@ -58,7 +58,6 @@ classDiagram
         -input: Scanner
         -roundNumber: int
         -screen: Screen
-        +Battle(player: Player, enemy: Player)
         +start() void
         -takeTurn(attacker: Player, defender: Player, isHuman: boolean) void
         -playerGoesFirst() boolean
